@@ -95,5 +95,10 @@
     "react-dom": {
       "optional": true
     }
+  },
+  "overrides": {
+    "@tailwindcss/oxide": {
+      "tar": "8.1.8"
+    }
   }
 }

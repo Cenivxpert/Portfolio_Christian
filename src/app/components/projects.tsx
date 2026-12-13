@@ -1,3 +1,4 @@
+import { RafiaProject } from "./rafia-project";
 import { ExternalLink, Figma, Github, Smartphone } from "lucide-react";
 
 type ProjectLink = {
@@ -130,11 +131,12 @@ export function Projects() {
           </p>
         </div>
 
+        <RafiaProject />
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {projects.map((project) => (
             <article
               key={project.client}
-              className="group bg-card border border-border rounded-3xl overflow-hidden hover:border-primary/60 transition-all duration-500 hover:-translate-y-1"
+              className="portfolio-project-card group bg-card border border-border rounded-3xl overflow-hidden hover:border-primary/60 transition-all duration-500 hover:-translate-y-1"
             >
               <div className={`relative h-64 md:h-72 overflow-hidden ${project.imageFit === "contain" ? "bg-white" : "bg-gradient-to-br from-primary/10 to-accent/10"}`}>
                 <img

@@ -15,3 +15,7 @@ for (const file of ['hero.tsx','projects.tsx']) {
   for (const [, path] of source.matchAll(/["'](\/images\/[^"']+)["']/g)) assert(existsSync(`public${path}`), `Missing ${path}`);
 }
 console.log(`Asset validation passed: ${items.length} gallery entries plus hero/project assets.`);
+
+const rafia = ['home', 'menu', 'language', 'manager', ...Array.from({length:8}, (_, i) => `step-${String(i+1).padStart(2,'0')}`)];
+for (const name of rafia) for (const device of ['desktop','mobile']) assert(existsSync(`public/images/rafia/${name}-${device}.webp`), `Missing Rafia image ${name}-${device}`);
+for (const name of ['qr-green','qr-orange']) assert(existsSync(`public/images/rafia/${name}.webp`), `Missing Rafia image ${name}`);
