@@ -19,3 +19,5 @@ console.log(`Asset validation passed: ${items.length} gallery entries plus hero/
 const rafia = ['home', 'menu', 'language', 'manager', ...Array.from({length:8}, (_, i) => `step-${String(i+1).padStart(2,'0')}`)];
 for (const name of rafia) for (const device of ['desktop','mobile']) assert(existsSync(`public/images/rafia/${name}-${device}.webp`), `Missing Rafia image ${name}-${device}`);
 for (const name of ['qr-green','qr-orange']) assert(existsSync(`public/images/rafia/${name}.webp`), `Missing Rafia image ${name}`);
+
+for (const name of ['official-home-desktop','official-holidays-desktop']) assert(existsSync(`public/images/rafia/${name}.jpg`), `Missing current Rafia capture ${name}`);

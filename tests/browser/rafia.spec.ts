@@ -5,6 +5,9 @@ for (const width of [320, 390, 768, 1440]) {
     await page.goto('/#projects', { waitUntil: 'domcontentloaded' });
     const feature = page.getByRole('article', { name: 'Rafia Rooftop Restaurant' });
     await expect(feature).toBeVisible();
+    await expect(feature.getByRole('link',{name:'Visiter Rafia Restaurant ↗'})).toHaveAttribute('href','https://rafiarestaurant.com/');
+    await expect(feature.getByRole('link',{name:'Pour les fêtes ↗',exact:true})).toHaveAttribute('href','https://rafiarestaurant.com/pour-les-fetes/');
+    await expect(feature.getByAltText('Rafia Restaurant — page Pour les fêtes, publiée sur rafiarestaurant.com')).toBeVisible();
     if (width >= 768) {
       await feature.getByRole('button', { name: 'Rafia Manager', exact: true }).click();
       await expect(feature.getByRole('button', { name: 'Afficher Rafia Manager' })).toHaveAttribute('aria-pressed','true');
